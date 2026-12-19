@@ -1,0 +1,28 @@
+CompileFlags:
+  BuiltinHeaders: QueryDriver
+Completion:
+  HeaderInsertion: Never
+Diagnostics:
+  UnusedIncludes: None
+  Suppress: [
+    readability-misleading-indentation
+  ]
+  ClangTidy:
+    FastCheckFilter: None
+    CheckOptions:
+      modernize-use-nullptr.NullMacros: 'NULL'
+    Add: [
+      modernize-*,
+      performance-*,
+      bugprone-*,
+      clang-analyzer-*,
+      misc-const-correctness
+    ]
+    Remove: [
+      modernize-use-nodiscard,
+      modernize-avoid-c-arrays,
+      performance-enum-size,
+      bugprone-easily-swappable-parameters,
+      bugprone-narrowing-conversions,
+      bugprone-implicit-widening-of-multiplication-result
+    ]
